@@ -1,0 +1,293 @@
+{
+  "version": "2.0.0",
+  "mode": "offline deterministic evidence audit",
+  "cutoff": null,
+  "features": 4,
+  "reference_count": 3,
+  "excluded": [],
+  "rows": [
+    {
+      "id": "F1",
+      "feature": "Tactile sensor",
+      "terms": [
+        "tactile",
+        "sensor"
+      ],
+      "matches": [
+        {
+          "id": "US20240001540A1",
+          "matched": [
+            "tactile",
+            "sensor"
+          ],
+          "missing": [],
+          "coverage": 1,
+          "passages": [
+            "A finger-mounted tactile sensor measures contact force."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20260183954A1",
+          "matched": [
+            "tactile",
+            "sensor"
+          ],
+          "missing": [],
+          "coverage": 1,
+          "passages": [
+            "Proximity and tactile synergistic perception system",
+            "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20260200103A1",
+          "matched": [
+            "tactile",
+            "sensor"
+          ],
+          "missing": [],
+          "coverage": 1,
+          "passages": [
+            "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+          ],
+          "warning": ""
+        }
+      ],
+      "status": "All terms found",
+      "bestReferences": [
+        "US20240001540A1",
+        "US20260183954A1",
+        "US20260200103A1"
+      ],
+      "unionCoverage": 1,
+      "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+    },
+    {
+      "id": "F2",
+      "feature": "Gripping force control",
+      "terms": [
+        "gripp",
+        "force",
+        "control"
+      ],
+      "matches": [
+        {
+          "id": "US20240001540A1",
+          "matched": [
+            "gripp",
+            "force",
+            "control"
+          ],
+          "missing": [],
+          "coverage": 1,
+          "passages": [
+            "Robot and gripping force control",
+            "A finger-mounted tactile sensor measures contact force.",
+            "The controller selects between motor-derived drive force and measured pressing force to regulate the gripper."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20260200103A1",
+          "matched": [
+            "gripp",
+            "force"
+          ],
+          "missing": [
+            "control"
+          ],
+          "coverage": 0.6666666666666666,
+          "passages": [
+            "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20260183954A1",
+          "matched": [],
+          "missing": [
+            "gripp",
+            "force",
+            "control"
+          ],
+          "coverage": 0,
+          "passages": [],
+          "warning": ""
+        }
+      ],
+      "status": "All terms found",
+      "bestReferences": [
+        "US20240001540A1"
+      ],
+      "unionCoverage": 1,
+      "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+    },
+    {
+      "id": "F3",
+      "feature": "Slip feedback",
+      "terms": [
+        "slip",
+        "feedback"
+      ],
+      "matches": [
+        {
+          "id": "US20260200103A1",
+          "matched": [
+            "slip",
+            "feedback"
+          ],
+          "missing": [],
+          "coverage": 1,
+          "passages": [
+            "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20240001540A1",
+          "matched": [],
+          "missing": [
+            "slip",
+            "feedback"
+          ],
+          "coverage": 0,
+          "passages": [],
+          "warning": ""
+        },
+        {
+          "id": "US20260183954A1",
+          "matched": [],
+          "missing": [
+            "slip",
+            "feedback"
+          ],
+          "coverage": 0,
+          "passages": [],
+          "warning": ""
+        }
+      ],
+      "status": "All terms found",
+      "bestReferences": [
+        "US20260200103A1"
+      ],
+      "unionCoverage": 1,
+      "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+    },
+    {
+      "id": "F4",
+      "feature": "Uncertainty-calibrated slip prediction",
+      "terms": [
+        "uncertainty",
+        "calibrat",
+        "slip",
+        "prediction"
+      ],
+      "matches": [
+        {
+          "id": "US20260200103A1",
+          "matched": [
+            "slip"
+          ],
+          "missing": [
+            "uncertainty",
+            "calibrat",
+            "prediction"
+          ],
+          "coverage": 0.25,
+          "passages": [
+            "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+          ],
+          "warning": ""
+        },
+        {
+          "id": "US20240001540A1",
+          "matched": [],
+          "missing": [
+            "uncertainty",
+            "calibrat",
+            "slip",
+            "prediction"
+          ],
+          "coverage": 0,
+          "passages": [],
+          "warning": ""
+        },
+        {
+          "id": "US20260183954A1",
+          "matched": [],
+          "missing": [
+            "uncertainty",
+            "calibrat",
+            "slip",
+            "prediction"
+          ],
+          "coverage": 0,
+          "passages": [],
+          "warning": ""
+        }
+      ],
+      "status": "Some terms found",
+      "bestReferences": [
+        "US20260200103A1"
+      ],
+      "unionCoverage": 0.25,
+      "review": "Investigate absent terms and equivalent terminology in additional references."
+    }
+  ],
+  "ranked": [
+    {
+      "id": "US20260200103A1",
+      "score": 0.7291666666666666,
+      "allFeatureTerms": false
+    },
+    {
+      "id": "US20240001540A1",
+      "score": 0.5,
+      "allFeatureTerms": false
+    },
+    {
+      "id": "US20260183954A1",
+      "score": 0.25,
+      "allFeatureTerms": false
+    }
+  ],
+  "references": [
+    {
+      "id": "US20240001540A1",
+      "title": "Robot and gripping force control",
+      "date": "2024-01-04",
+      "url": "https://patents.google.com/patent/US20240001540A1/en",
+      "section": "Claim 1",
+      "summary": "A finger-mounted tactile sensor measures contact force. The controller selects between motor-derived drive force and measured pressing force to regulate the gripper.",
+      "origin": "Curated paraphrase"
+    },
+    {
+      "id": "US20260200103A1",
+      "title": "Robotic gripper with reconfigurable fingers",
+      "date": "2026-07-16",
+      "url": "https://patents.google.com/patent/US20260200103A1/en",
+      "section": "Description",
+      "summary": "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping.",
+      "origin": "Curated paraphrase"
+    },
+    {
+      "id": "US20260183954A1",
+      "title": "Proximity and tactile synergistic perception system",
+      "date": "2026-07-02",
+      "url": "https://patents.google.com/patent/US20260183954A1/en",
+      "section": "Abstract",
+      "summary": "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer.",
+      "origin": "Curated paraphrase"
+    }
+  ],
+  "review_scope": "Term matching against selected titles and supplied or paraphrased text only.",
+  "limitations": [
+    "No live patent search, model inference or legal determination.",
+    "Exact token coverage is descriptive, not a probability or claim entailment.",
+    "Publication cutoff is a display filter, not a legal prior-art date analysis.",
+    "Missing terms do not establish novelty; matching terms do not establish disclosure.",
+    "User-provided references are unverified."
+  ]
+}
