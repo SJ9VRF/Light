@@ -1,0 +1,1693 @@
+{
+  "schema": "light.lifecycle.v3",
+  "version": "3.0.0",
+  "mode": "Educational simulation · Deterministic offline workflow",
+  "caseId": "LIGHT-DEMO-001",
+  "revision": 1,
+  "completed": 24,
+  "inputs": {
+    "title": "Adaptive robotic gripper",
+    "problem": "Variable object compliance and unexpected slip can cause grasp failure.",
+    "users": "Robotics engineers developing adaptive manipulation systems.",
+    "solution": "A sensor-driven gripper combines contact feedback with uncertainty-calibrated slip prediction.",
+    "features": "Tactile sensor\nGripping force control\nSlip feedback\nUncertainty-calibrated slip prediction",
+    "constraints": "Hypothetical example; no empirical performance or patentability claim.",
+    "route": "US utility + evaluate PCT",
+    "target": "United States; international options for counsel review",
+    "cutoff": "",
+    "references": [
+      {
+        "id": "US20240001540A1",
+        "title": "Robot and gripping force control",
+        "date": "2024-01-04",
+        "url": "https://patents.google.com/patent/US20240001540A1/en",
+        "section": "Claim 1",
+        "summary": "A finger-mounted tactile sensor measures contact force. The controller selects between motor-derived drive force and measured pressing force to regulate the gripper.",
+        "origin": "Curated paraphrase"
+      },
+      {
+        "id": "US20260200103A1",
+        "title": "Robotic gripper with reconfigurable fingers",
+        "date": "2026-07-16",
+        "url": "https://patents.google.com/patent/US20260200103A1/en",
+        "section": "Description",
+        "summary": "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping.",
+        "origin": "Curated paraphrase"
+      },
+      {
+        "id": "US20260183954A1",
+        "title": "Proximity and tactile synergistic perception system",
+        "date": "2026-07-02",
+        "url": "https://patents.google.com/patent/US20260183954A1/en",
+        "section": "Abstract",
+        "summary": "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer.",
+        "origin": "Curated paraphrase"
+      }
+    ],
+    "active": [
+      "US20240001540A1",
+      "US20260200103A1",
+      "US20260183954A1"
+    ],
+    "claimOverride": "",
+    "specificationNotes": "Example only: describe sensor placement, control loop, confidence calibration and safety fallback.",
+    "filingDate": "2027-01-15",
+    "publicationDate": "2028-07-15",
+    "officeDate": "2028-10-01",
+    "officeIssue": "Combination of references / obviousness question",
+    "response": "Review whether the supplied references disclose the particular feature combination. Identify written-description support before considering an amendment.",
+    "amendment": "Consider specifying uncertainty-calibrated slip prediction only if supported by the original disclosure.",
+    "outcome": "Hypothetical grant",
+    "grantDate": "2029-04-01",
+    "owner": "Demo Inventor (fictional)",
+    "competitor": "Prototype competitor gripper offers tactile sensor and gripping force control.",
+    "revenue": 500000,
+    "royalty": 0.04,
+    "discount": 0.12,
+    "years": 5,
+    "annualCost": 8000,
+    "upfront": 10000,
+    "licenseType": "Non-exclusive (scenario)",
+    "market": "Industrial robotics manufacturers",
+    "followOn": "Explore improved calibration across object categories."
+  },
+  "artifacts": [
+    {
+      "id": "discover",
+      "stage": "Invention discovery",
+      "artifact": "Intake brief",
+      "agent": "Discovery agent",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [],
+      "data": {
+        "title": "Adaptive robotic gripper",
+        "problem": "Variable object compliance and unexpected slip can cause grasp failure.",
+        "users": "Robotics engineers developing adaptive manipulation systems.",
+        "solution": "A sensor-driven gripper combines contact feedback with uncertainty-calibrated slip prediction."
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "capture",
+      "stage": "Invention disclosure",
+      "artifact": "Disclosure record",
+      "agent": "Disclosure agent",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [
+        "discover"
+      ],
+      "data": {
+        "caseId": "LIGHT-DEMO-001",
+        "disclosure": {
+          "title": "Adaptive robotic gripper",
+          "problem": "Variable object compliance and unexpected slip can cause grasp failure.",
+          "users": "Robotics engineers developing adaptive manipulation systems.",
+          "solution": "A sensor-driven gripper combines contact feedback with uncertainty-calibrated slip prediction.",
+          "constraints": "Hypothetical example; no empirical performance or patentability claim.",
+          "status": "Illustrative public example only"
+        },
+        "checklist": [
+          "Document contributors and dates with counsel",
+          "Preserve original technical disclosure",
+          "Do not include unpublished or employer-proprietary material in this demo"
+        ]
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "decompose",
+      "stage": "Feature decomposition",
+      "artifact": "Feature register",
+      "agent": "Analyst",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "capture"
+      ],
+      "data": {
+        "features": [
+          {
+            "id": "F1",
+            "value": "Tactile sensor",
+            "terms": [
+              "tactile",
+              "sensor"
+            ]
+          },
+          {
+            "id": "F2",
+            "value": "Gripping force control",
+            "terms": [
+              "gripp",
+              "force",
+              "control"
+            ]
+          },
+          {
+            "id": "F3",
+            "value": "Slip feedback",
+            "terms": [
+              "slip",
+              "feedback"
+            ]
+          },
+          {
+            "id": "F4",
+            "value": "Uncertainty-calibrated slip prediction",
+            "terms": [
+              "uncertainty",
+              "calibrat",
+              "slip",
+              "prediction"
+            ]
+          }
+        ]
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "references",
+      "stage": "Prior-art review set",
+      "artifact": "Search and source plan",
+      "agent": "Retrieval planner",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "decompose"
+      ],
+      "data": {
+        "queryPlan": [
+          "Tactile sensor",
+          "Gripping force control",
+          "Slip feedback",
+          "Uncertainty-calibrated slip prediction"
+        ],
+        "selected": [
+          {
+            "id": "US20240001540A1",
+            "title": "Robot and gripping force control",
+            "date": "2024-01-04",
+            "url": "https://patents.google.com/patent/US20240001540A1/en",
+            "section": "Claim 1",
+            "summary": "A finger-mounted tactile sensor measures contact force. The controller selects between motor-derived drive force and measured pressing force to regulate the gripper.",
+            "origin": "Curated paraphrase"
+          },
+          {
+            "id": "US20260200103A1",
+            "title": "Robotic gripper with reconfigurable fingers",
+            "date": "2026-07-16",
+            "url": "https://patents.google.com/patent/US20260200103A1/en",
+            "section": "Description",
+            "summary": "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping.",
+            "origin": "Curated paraphrase"
+          },
+          {
+            "id": "US20260183954A1",
+            "title": "Proximity and tactile synergistic perception system",
+            "date": "2026-07-02",
+            "url": "https://patents.google.com/patent/US20260183954A1/en",
+            "section": "Abstract",
+            "summary": "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer.",
+            "origin": "Curated paraphrase"
+          }
+        ],
+        "cutoff": null,
+        "scope": "Curated supplied titles and paraphrases; no live search"
+      },
+      "sources": [
+        "https://patents.google.com/patent/US20240001540A1/en",
+        "https://patents.google.com/patent/US20260200103A1/en",
+        "https://patents.google.com/patent/US20260183954A1/en"
+      ],
+      "notes": []
+    },
+    {
+      "id": "overlap",
+      "stage": "Technical overlap audit",
+      "artifact": "Evidence matrix",
+      "agent": "Skeptic",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "references"
+      ],
+      "data": {
+        "version": "2.0.0",
+        "mode": "offline deterministic evidence audit",
+        "cutoff": null,
+        "features": 4,
+        "reference_count": 3,
+        "excluded": [],
+        "rows": [
+          {
+            "id": "F1",
+            "feature": "Tactile sensor",
+            "terms": [
+              "tactile",
+              "sensor"
+            ],
+            "matches": [
+              {
+                "id": "US20240001540A1",
+                "matched": [
+                  "tactile",
+                  "sensor"
+                ],
+                "missing": [],
+                "coverage": 1,
+                "passages": [
+                  "A finger-mounted tactile sensor measures contact force."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20260183954A1",
+                "matched": [
+                  "tactile",
+                  "sensor"
+                ],
+                "missing": [],
+                "coverage": 1,
+                "passages": [
+                  "Proximity and tactile synergistic perception system",
+                  "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20260200103A1",
+                "matched": [
+                  "tactile",
+                  "sensor"
+                ],
+                "missing": [],
+                "coverage": 1,
+                "passages": [
+                  "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+                ],
+                "warning": ""
+              }
+            ],
+            "status": "All terms found",
+            "bestReferences": [
+              "US20240001540A1",
+              "US20260183954A1",
+              "US20260200103A1"
+            ],
+            "unionCoverage": 1,
+            "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "id": "F2",
+            "feature": "Gripping force control",
+            "terms": [
+              "gripp",
+              "force",
+              "control"
+            ],
+            "matches": [
+              {
+                "id": "US20240001540A1",
+                "matched": [
+                  "gripp",
+                  "force",
+                  "control"
+                ],
+                "missing": [],
+                "coverage": 1,
+                "passages": [
+                  "Robot and gripping force control",
+                  "A finger-mounted tactile sensor measures contact force.",
+                  "The controller selects between motor-derived drive force and measured pressing force to regulate the gripper."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20260200103A1",
+                "matched": [
+                  "gripp",
+                  "force"
+                ],
+                "missing": [
+                  "control"
+                ],
+                "coverage": 0.6666666666666666,
+                "passages": [
+                  "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20260183954A1",
+                "matched": [],
+                "missing": [
+                  "gripp",
+                  "force",
+                  "control"
+                ],
+                "coverage": 0,
+                "passages": [],
+                "warning": ""
+              }
+            ],
+            "status": "All terms found",
+            "bestReferences": [
+              "US20240001540A1"
+            ],
+            "unionCoverage": 1,
+            "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "id": "F3",
+            "feature": "Slip feedback",
+            "terms": [
+              "slip",
+              "feedback"
+            ],
+            "matches": [
+              {
+                "id": "US20260200103A1",
+                "matched": [
+                  "slip",
+                  "feedback"
+                ],
+                "missing": [],
+                "coverage": 1,
+                "passages": [
+                  "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20240001540A1",
+                "matched": [],
+                "missing": [
+                  "slip",
+                  "feedback"
+                ],
+                "coverage": 0,
+                "passages": [],
+                "warning": ""
+              },
+              {
+                "id": "US20260183954A1",
+                "matched": [],
+                "missing": [
+                  "slip",
+                  "feedback"
+                ],
+                "coverage": 0,
+                "passages": [],
+                "warning": ""
+              }
+            ],
+            "status": "All terms found",
+            "bestReferences": [
+              "US20260200103A1"
+            ],
+            "unionCoverage": 1,
+            "review": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "id": "F4",
+            "feature": "Uncertainty-calibrated slip prediction",
+            "terms": [
+              "uncertainty",
+              "calibrat",
+              "slip",
+              "prediction"
+            ],
+            "matches": [
+              {
+                "id": "US20260200103A1",
+                "matched": [
+                  "slip"
+                ],
+                "missing": [
+                  "uncertainty",
+                  "calibrat",
+                  "prediction"
+                ],
+                "coverage": 0.25,
+                "passages": [
+                  "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping."
+                ],
+                "warning": ""
+              },
+              {
+                "id": "US20240001540A1",
+                "matched": [],
+                "missing": [
+                  "uncertainty",
+                  "calibrat",
+                  "slip",
+                  "prediction"
+                ],
+                "coverage": 0,
+                "passages": [],
+                "warning": ""
+              },
+              {
+                "id": "US20260183954A1",
+                "matched": [],
+                "missing": [
+                  "uncertainty",
+                  "calibrat",
+                  "slip",
+                  "prediction"
+                ],
+                "coverage": 0,
+                "passages": [],
+                "warning": ""
+              }
+            ],
+            "status": "Some terms found",
+            "bestReferences": [
+              "US20260200103A1"
+            ],
+            "unionCoverage": 0.25,
+            "review": "Investigate absent terms and equivalent terminology in additional references."
+          }
+        ],
+        "ranked": [
+          {
+            "id": "US20260200103A1",
+            "score": 0.7291666666666666,
+            "allFeatureTerms": false
+          },
+          {
+            "id": "US20240001540A1",
+            "score": 0.5,
+            "allFeatureTerms": false
+          },
+          {
+            "id": "US20260183954A1",
+            "score": 0.25,
+            "allFeatureTerms": false
+          }
+        ],
+        "references": [
+          {
+            "id": "US20240001540A1",
+            "title": "Robot and gripping force control",
+            "date": "2024-01-04",
+            "url": "https://patents.google.com/patent/US20240001540A1/en",
+            "section": "Claim 1",
+            "summary": "A finger-mounted tactile sensor measures contact force. The controller selects between motor-derived drive force and measured pressing force to regulate the gripper.",
+            "origin": "Curated paraphrase"
+          },
+          {
+            "id": "US20260200103A1",
+            "title": "Robotic gripper with reconfigurable fingers",
+            "date": "2026-07-16",
+            "url": "https://patents.google.com/patent/US20260200103A1/en",
+            "section": "Description",
+            "summary": "Tactile sensor signals can dynamically regulate cable tension, adjust gripping force or gesture, and provide force or slip feedback during grasping.",
+            "origin": "Curated paraphrase"
+          },
+          {
+            "id": "US20260183954A1",
+            "title": "Proximity and tactile synergistic perception system",
+            "date": "2026-07-02",
+            "url": "https://patents.google.com/patent/US20260183954A1/en",
+            "section": "Abstract",
+            "summary": "An adaptive grasping system combines proximity sensor arrays, flexible transparent fingertips, a three-finger robotic gripper, a controller and a host computer.",
+            "origin": "Curated paraphrase"
+          }
+        ],
+        "review_scope": "Term matching against selected titles and supplied or paraphrased text only.",
+        "limitations": [
+          "No live patent search, model inference or legal determination.",
+          "Exact token coverage is descriptive, not a probability or claim entailment.",
+          "Publication cutoff is a display filter, not a legal prior-art date analysis.",
+          "Missing terms do not establish novelty; matching terms do not establish disclosure.",
+          "User-provided references are unverified."
+        ]
+      },
+      "sources": [
+        "https://patents.google.com/patent/US20240001540A1/en",
+        "https://patents.google.com/patent/US20260200103A1/en",
+        "https://patents.google.com/patent/US20260183954A1/en"
+      ],
+      "notes": [
+        "Coverage is normalized term overlap, not semantic equivalence, disclosure or legal novelty."
+      ]
+    },
+    {
+      "id": "novelty",
+      "stage": "Novelty review questions",
+      "artifact": "Review queue",
+      "agent": "Novelty reviewer",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "overlap"
+      ],
+      "data": {
+        "questions": [
+          {
+            "feature": "Tactile sensor",
+            "featureId": "F1",
+            "best": "All terms found",
+            "referenceIds": [
+              "US20240001540A1",
+              "US20260183954A1",
+              "US20260200103A1"
+            ],
+            "investigate": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "feature": "Gripping force control",
+            "featureId": "F2",
+            "best": "All terms found",
+            "referenceIds": [
+              "US20240001540A1"
+            ],
+            "investigate": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "feature": "Slip feedback",
+            "featureId": "F3",
+            "best": "All terms found",
+            "referenceIds": [
+              "US20260200103A1"
+            ],
+            "investigate": "Review full passages and claim context; term co-occurrence does not establish disclosure."
+          },
+          {
+            "feature": "Uncertainty-calibrated slip prediction",
+            "featureId": "F4",
+            "best": "Some terms found",
+            "referenceIds": [
+              "US20260200103A1"
+            ],
+            "investigate": "Investigate absent terms and equivalent terminology in additional references."
+          }
+        ],
+        "result": "Unresolved: expert review required"
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "inventive",
+      "stage": "Inventive-step questions",
+      "artifact": "Combination review",
+      "agent": "Inventive-step reviewer",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "novelty"
+      ],
+      "data": {
+        "referencePair": [
+          "US20260200103A1",
+          "US20240001540A1"
+        ],
+        "questions": [
+          "What problem would motivate combining the selected teachings?",
+          "Would the proposed combination have been predictable?",
+          "What evidence supports the claimed technical distinction?",
+          "Are there alternative implementations or experiments?"
+        ],
+        "featureFocus": "Uncertainty-calibrated slip prediction",
+        "result": "No obviousness conclusion"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/apply"
+      ],
+      "notes": [
+        "Illustrative review questions only; no legal analysis."
+      ]
+    },
+    {
+      "id": "patentability",
+      "stage": "Patentability triage",
+      "artifact": "Counsel checklist",
+      "agent": "Review coordinator",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "inventive"
+      ],
+      "data": {
+        "checklist": [
+          {
+            "topic": "Subject matter and utility",
+            "question": "Identify technical function and applicable jurisdictional requirements."
+          },
+          {
+            "topic": "Novelty and inventive step",
+            "question": "Review complete references and relevant dates."
+          },
+          {
+            "topic": "Written description and enablement",
+            "question": "Confirm support for every proposed feature."
+          },
+          {
+            "topic": "Inventorship and rights",
+            "question": "Have counsel confirm inventors, ownership and disclosure constraints."
+          }
+        ],
+        "disposition": "Human review required"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/apply"
+      ],
+      "notes": []
+    },
+    {
+      "id": "strategy",
+      "stage": "Filing strategy",
+      "artifact": "Route plan",
+      "agent": "Strategy planner",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "patentability"
+      ],
+      "data": {
+        "route": "US utility + evaluate PCT",
+        "markets": "United States; international options for counsel review",
+        "plan": [
+          "Confirm application type and priority facts with counsel",
+          "Prepare review package",
+          "Evaluate international search and national/regional phase requirements with counsel"
+        ],
+        "status": "Planning only; no filing recommendation"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/patent-process-overview",
+        "https://www.wipo.int/en/web/pct-system/faqs/faqs"
+      ],
+      "notes": []
+    },
+    {
+      "id": "claims",
+      "stage": "Claim engineering",
+      "artifact": "Claim draft",
+      "agent": "Claim composer",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [
+        "strategy"
+      ],
+      "data": {
+        "claimText": "1. An illustrative adaptive robotic gripper system comprising: tactile sensor; gripping force control; slip feedback; uncertainty-calibrated slip prediction.\n2. The system of claim 1, further specifying operation of uncertainty-calibrated slip prediction.",
+        "featureLinks": [
+          {
+            "claim": "1",
+            "featureId": "F1",
+            "feature": "Tactile sensor"
+          },
+          {
+            "claim": "1",
+            "featureId": "F2",
+            "feature": "Gripping force control"
+          },
+          {
+            "claim": "1",
+            "featureId": "F3",
+            "feature": "Slip feedback"
+          },
+          {
+            "claim": "1",
+            "featureId": "F4",
+            "feature": "Uncertainty-calibrated slip prediction"
+          }
+        ],
+        "supportCheck": "Check exact disclosure support, claim dependency and scope with a qualified patent professional."
+      },
+      "sources": [],
+      "notes": [
+        "Draft skeleton, not a filing-ready or legally reviewed claim."
+      ]
+    },
+    {
+      "id": "draft",
+      "stage": "Specification drafting",
+      "artifact": "Draft specification",
+      "agent": "Document composer",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [
+        "claims",
+        "capture"
+      ],
+      "data": {
+        "sections": {
+          "title": "Adaptive robotic gripper",
+          "abstract": "A sensor-driven gripper combines contact feedback with uncertainty-calibrated slip prediction.",
+          "background": "Variable object compliance and unexpected slip can cause grasp failure.",
+          "summary": "A sensor-driven gripper combines contact feedback with uncertainty-calibrated slip prediction.",
+          "description": "Example only: describe sensor placement, control loop, confidence calibration and safety fallback.",
+          "features": [
+            {
+              "id": "F1",
+              "value": "Tactile sensor",
+              "terms": [
+                "tactile",
+                "sensor"
+              ]
+            },
+            {
+              "id": "F2",
+              "value": "Gripping force control",
+              "terms": [
+                "gripp",
+                "force",
+                "control"
+              ]
+            },
+            {
+              "id": "F3",
+              "value": "Slip feedback",
+              "terms": [
+                "slip",
+                "feedback"
+              ]
+            },
+            {
+              "id": "F4",
+              "value": "Uncertainty-calibrated slip prediction",
+              "terms": [
+                "uncertainty",
+                "calibrat",
+                "slip",
+                "prediction"
+              ]
+            }
+          ],
+          "claims": "1. An illustrative adaptive robotic gripper system comprising: tactile sensor; gripping force control; slip feedback; uncertainty-calibrated slip prediction.\n2. The system of claim 1, further specifying operation of uncertainty-calibrated slip prediction.",
+          "drawings": "Illustrative placeholders; prepare and verify formal figures."
+        },
+        "status": "Template draft, requires technical and legal review"
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "filing",
+      "stage": "Filing package",
+      "artifact": "Simulated filing record",
+      "agent": "Docket coordinator",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "draft"
+      ],
+      "data": {
+        "caseId": "LIGHT-DEMO-001",
+        "route": "US utility + evaluate PCT",
+        "filingDate": "2027-01-15",
+        "checklist": [
+          "Specification draft",
+          "Claim draft",
+          "Drawing placeholders",
+          "Inventorship, ownership and priority review",
+          "Official forms and current fees require external verification"
+        ],
+        "status": "Simulated application prepared; NOT submitted"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/patent-process-overview"
+      ],
+      "notes": []
+    },
+    {
+      "id": "publication",
+      "stage": "Publication & docket",
+      "artifact": "Mock docket",
+      "agent": "Docket coordinator",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "filing"
+      ],
+      "data": {
+        "caseId": "LIGHT-DEMO-001",
+        "filingDate": "2027-01-15",
+        "publicationDate": "2028-07-15",
+        "state": "Hypothetical publication; not official record",
+        "next": "Examination or other office communication"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/patent-process-overview"
+      ],
+      "notes": []
+    },
+    {
+      "id": "office",
+      "stage": "Office action simulation",
+      "artifact": "Mock office action",
+      "agent": "Examiner simulator",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "publication",
+        "overlap",
+        "claims"
+      ],
+      "data": {
+        "label": "MOCK OFFICE ACTION — NOT FROM ANY PATENT OFFICE",
+        "noticeDate": "2028-10-01",
+        "issue": "Combination of references / obviousness question",
+        "illustrativeReference": "US20260200103A1",
+        "claims": "Illustrative claim 1",
+        "review": "Read the full record; no actual rejection or official deadline."
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/apply"
+      ],
+      "notes": []
+    },
+    {
+      "id": "response",
+      "stage": "Response & amendment",
+      "artifact": "Response draft",
+      "agent": "Response planner",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "office",
+        "claims"
+      ],
+      "data": {
+        "draftResponse": "Review whether the supplied references disclose the particular feature combination. Identify written-description support before considering an amendment.",
+        "amendment": "Consider specifying uncertainty-calibrated slip prediction only if supported by the original disclosure.",
+        "originalClaim": "1. An illustrative adaptive robotic gripper system comprising: tactile sensor; gripping force control; slip feedback; uncertainty-calibrated slip prediction.\n2. The system of claim 1, further specifying operation of uncertainty-calibrated slip prediction.",
+        "issue": "Combination of references / obviousness question",
+        "status": "Simulated reply draft, not submitted",
+        "review": [
+          "Verify support in filing as originally submitted",
+          "Do not introduce unsupported material",
+          "Confirm response options and actual deadlines with counsel"
+        ]
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/apply"
+      ],
+      "notes": []
+    },
+    {
+      "id": "decision",
+      "stage": "Grant / refusal / continuation",
+      "artifact": "Outcome record",
+      "agent": "Decision simulator",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "response"
+      ],
+      "data": {
+        "outcome": "Hypothetical grant",
+        "caseId": "LIGHT-DEMO-001",
+        "grantDate": "2029-04-01",
+        "granted": true,
+        "status": "Simulation only; no official patent number or rights"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/patent-process-overview"
+      ],
+      "notes": []
+    },
+    {
+      "id": "portfolio",
+      "stage": "Portfolio & patent family",
+      "artifact": "Portfolio register",
+      "agent": "Portfolio coordinator",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [
+        "decision"
+      ],
+      "data": {
+        "assets": [
+          {
+            "caseId": "LIGHT-DEMO-001",
+            "title": "Adaptive robotic gripper",
+            "owner": "Demo Inventor (fictional)",
+            "route": "US utility + evaluate PCT",
+            "status": "Hypothetical grant"
+          }
+        ],
+        "family": {
+          "parent": "LIGHT-DEMO-001",
+          "related": [],
+          "ownerVerified": false
+        },
+        "status": "Local portfolio record; no ownership or legal-status verification"
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "monitor",
+      "stage": "Monitoring & alerts",
+      "artifact": "Watchlist report",
+      "agent": "Monitoring planner",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "portfolio"
+      ],
+      "data": {
+        "watchlist": [
+          "Prototype competitor gripper offers tactile sensor and gripping force control."
+        ],
+        "rows": [
+          {
+            "feature": "Tactile sensor",
+            "matched": [
+              "tactile",
+              "sensor"
+            ],
+            "missing": []
+          },
+          {
+            "feature": "Gripping force control",
+            "matched": [
+              "gripp",
+              "force",
+              "control"
+            ],
+            "missing": []
+          },
+          {
+            "feature": "Slip feedback",
+            "matched": [],
+            "missing": [
+              "slip",
+              "feedback"
+            ]
+          },
+          {
+            "feature": "Uncertainty-calibrated slip prediction",
+            "matched": [],
+            "missing": [
+              "uncertainty",
+              "calibrat",
+              "slip",
+              "prediction"
+            ]
+          }
+        ],
+        "alerts": [
+          "Tactile sensor",
+          "Gripping force control"
+        ],
+        "mode": "Supplied text only; no live surveillance or status updates"
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "fto",
+      "stage": "FTO & protection review",
+      "artifact": "Protection review",
+      "agent": "Protection reviewer",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "monitor"
+      ],
+      "data": {
+        "featureQuestions": [
+          {
+            "feature": "Tactile sensor",
+            "action": "Review relevant active patent claims, jurisdiction, scope and expiry with counsel."
+          },
+          {
+            "feature": "Gripping force control",
+            "action": "Review relevant active patent claims, jurisdiction, scope and expiry with counsel."
+          },
+          {
+            "feature": "Slip feedback",
+            "action": "Review relevant active patent claims, jurisdiction, scope and expiry with counsel."
+          },
+          {
+            "feature": "Uncertainty-calibrated slip prediction",
+            "action": "Review relevant active patent claims, jurisdiction, scope and expiry with counsel."
+          }
+        ],
+        "context": [
+          "Patentability and freedom to operate are different inquiries.",
+          "Product matching and word overlap cannot determine infringement or FTO.",
+          "No assertion of infringement, enforceability or clearance."
+        ],
+        "result": "Unresolved; expert analysis needed"
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "valuation",
+      "stage": "Valuation scenarios",
+      "artifact": "Scenario analysis",
+      "agent": "Economics calculator",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "fto"
+      ],
+      "data": {
+        "assumptions": {
+          "revenue": 500000,
+          "royalty": 0.04,
+          "discount": 0.12,
+          "years": 5,
+          "cost": 8000,
+          "upfront": 10000
+        },
+        "cashflows": [
+          {
+            "year": 1,
+            "royaltyRevenue": 20000,
+            "net": 12000,
+            "presentValue": 10714.285714285714
+          },
+          {
+            "year": 2,
+            "royaltyRevenue": 20000,
+            "net": 12000,
+            "presentValue": 9566.326530612243
+          },
+          {
+            "year": 3,
+            "royaltyRevenue": 20000,
+            "net": 12000,
+            "presentValue": 8541.36297376093
+          },
+          {
+            "year": 4,
+            "royaltyRevenue": 20000,
+            "net": 12000,
+            "presentValue": 7626.216940857973
+          },
+          {
+            "year": 5,
+            "royaltyRevenue": 20000,
+            "net": 12000,
+            "presentValue": 6809.1222686231895
+          }
+        ],
+        "illustrativeNPV": 33257.31442814005,
+        "units": "USD; hypothetical, not appraisal or forecast"
+      },
+      "sources": [],
+      "notes": [
+        "Pure scenario arithmetic, no market data, comparables, likelihood of grant or forecast."
+      ]
+    },
+    {
+      "id": "licensing",
+      "stage": "Licensing & commercialization",
+      "artifact": "Commercial plan",
+      "agent": "Commercial planner",
+      "mode": "workflow",
+      "revision": 1,
+      "dependencies": [
+        "valuation",
+        "decision"
+      ],
+      "data": {
+        "commercialModel": "Non-exclusive (scenario)",
+        "market": "Industrial robotics manufacturers",
+        "hypotheticalRoyaltyRate": 0.04,
+        "caseStatus": "Hypothetical grant",
+        "scenarioOnly": true,
+        "rightsStatus": "Hypothetically granted — no real rights",
+        "review": [
+          "Confirm rights and ownership before offering licenses",
+          "Define scope, territory, term, field of use and consideration",
+          "Obtain independent legal and commercial review"
+        ]
+      },
+      "sources": [],
+      "notes": []
+    },
+    {
+      "id": "maintenance",
+      "stage": "Maintenance & expiry",
+      "artifact": "Reminder schedule",
+      "agent": "Docket planner",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "licensing"
+      ],
+      "data": {
+        "basis": "Illustrative US utility grant date",
+        "grantDate": "2029-04-01",
+        "reminders": [
+          {
+            "milestone": "3.5-year",
+            "illustrativeDate": "2032-10-01",
+            "action": "Verify actual fee and deadline with official records"
+          },
+          {
+            "milestone": "7.5-year",
+            "illustrativeDate": "2036-10-01",
+            "action": "Verify actual fee and deadline with official records"
+          },
+          {
+            "milestone": "11.5-year",
+            "illustrativeDate": "2040-10-01",
+            "action": "Verify actual fee and deadline with official records"
+          }
+        ],
+        "expiration": "Actual term depends on filing history and adjustments; not calculated."
+      },
+      "sources": [
+        "https://www.uspto.gov/learning-and-resources/fees-and-payment/fees-payments-faqs",
+        "https://www.uspto.gov/patents/basics/patent-process-overview"
+      ],
+      "notes": [
+        "Illustrative schedule only; not a docketing system or deadline calculator for real matters."
+      ]
+    },
+    {
+      "id": "evolution",
+      "stage": "Follow-on inventions",
+      "artifact": "Follow-on review",
+      "agent": "Family planner",
+      "mode": "simulation",
+      "revision": 1,
+      "dependencies": [
+        "maintenance"
+      ],
+      "data": {
+        "concept": "Explore improved calibration across object categories.",
+        "routes": [
+          "US continuation",
+          "Divisional application",
+          "Continuation-in-part",
+          "New application"
+        ],
+        "review": [
+          "Check pendency, priority, disclosure support and jurisdiction with counsel",
+          "Document new technical features before choosing a route"
+        ],
+        "status": "Planning only"
+      },
+      "sources": [
+        "https://www.uspto.gov/patents/basics/apply"
+      ],
+      "notes": []
+    },
+    {
+      "id": "audit",
+      "stage": "Lifecycle audit & export",
+      "artifact": "Lifecycle dossier",
+      "agent": "Aggregator",
+      "mode": "computed",
+      "revision": 1,
+      "dependencies": [
+        "evolution"
+      ],
+      "data": {
+        "caseId": "LIGHT-DEMO-001",
+        "revision": 1,
+        "artifactCount": 24,
+        "records": [
+          {
+            "stage": "Invention discovery",
+            "artifact": "Intake brief",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": []
+          },
+          {
+            "stage": "Invention disclosure",
+            "artifact": "Disclosure record",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "discover"
+            ]
+          },
+          {
+            "stage": "Feature decomposition",
+            "artifact": "Feature register",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "capture"
+            ]
+          },
+          {
+            "stage": "Prior-art review set",
+            "artifact": "Search and source plan",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "decompose"
+            ]
+          },
+          {
+            "stage": "Technical overlap audit",
+            "artifact": "Evidence matrix",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "references"
+            ]
+          },
+          {
+            "stage": "Novelty review questions",
+            "artifact": "Review queue",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "overlap"
+            ]
+          },
+          {
+            "stage": "Inventive-step questions",
+            "artifact": "Combination review",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "novelty"
+            ]
+          },
+          {
+            "stage": "Patentability triage",
+            "artifact": "Counsel checklist",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "inventive"
+            ]
+          },
+          {
+            "stage": "Filing strategy",
+            "artifact": "Route plan",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "patentability"
+            ]
+          },
+          {
+            "stage": "Claim engineering",
+            "artifact": "Claim draft",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "strategy"
+            ]
+          },
+          {
+            "stage": "Specification drafting",
+            "artifact": "Draft specification",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "claims",
+              "capture"
+            ]
+          },
+          {
+            "stage": "Filing package",
+            "artifact": "Simulated filing record",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "draft"
+            ]
+          },
+          {
+            "stage": "Publication & docket",
+            "artifact": "Mock docket",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "filing"
+            ]
+          },
+          {
+            "stage": "Office action simulation",
+            "artifact": "Mock office action",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "publication",
+              "overlap",
+              "claims"
+            ]
+          },
+          {
+            "stage": "Response & amendment",
+            "artifact": "Response draft",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "office",
+              "claims"
+            ]
+          },
+          {
+            "stage": "Grant / refusal / continuation",
+            "artifact": "Outcome record",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "response"
+            ]
+          },
+          {
+            "stage": "Portfolio & patent family",
+            "artifact": "Portfolio register",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "decision"
+            ]
+          },
+          {
+            "stage": "Monitoring & alerts",
+            "artifact": "Watchlist report",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "portfolio"
+            ]
+          },
+          {
+            "stage": "FTO & protection review",
+            "artifact": "Protection review",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "monitor"
+            ]
+          },
+          {
+            "stage": "Valuation scenarios",
+            "artifact": "Scenario analysis",
+            "mode": "computed",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "fto"
+            ]
+          },
+          {
+            "stage": "Licensing & commercialization",
+            "artifact": "Commercial plan",
+            "mode": "workflow",
+            "revision": 1,
+            "review": "Local processing",
+            "dependencies": [
+              "valuation",
+              "decision"
+            ]
+          },
+          {
+            "stage": "Maintenance & expiry",
+            "artifact": "Reminder schedule",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "licensing"
+            ]
+          },
+          {
+            "stage": "Follow-on inventions",
+            "artifact": "Follow-on review",
+            "mode": "simulation",
+            "revision": 1,
+            "review": "Simulated",
+            "dependencies": [
+              "maintenance"
+            ]
+          }
+        ],
+        "approvals": [
+          "filing",
+          "response",
+          "decision",
+          "licensing",
+          "maintenance"
+        ],
+        "limitations": [
+          "No live model or patent database query.",
+          "No legal, filing, examiner, grant, payment, monitoring or official-deadline action.",
+          "Real-world patent and financial decisions require independent qualified review."
+        ]
+      },
+      "sources": [],
+      "notes": []
+    }
+  ],
+  "approvals": {
+    "filing": 1,
+    "response": 1,
+    "decision": 1,
+    "licensing": 1,
+    "maintenance": 1
+  },
+  "history": [],
+  "audit": [
+    {
+      "sequence": 1,
+      "action": "run",
+      "stage": "discover",
+      "revision": 1,
+      "detail": "Intake brief"
+    },
+    {
+      "sequence": 2,
+      "action": "run",
+      "stage": "capture",
+      "revision": 1,
+      "detail": "Disclosure record"
+    },
+    {
+      "sequence": 3,
+      "action": "run",
+      "stage": "decompose",
+      "revision": 1,
+      "detail": "Feature register"
+    },
+    {
+      "sequence": 4,
+      "action": "run",
+      "stage": "references",
+      "revision": 1,
+      "detail": "Search and source plan"
+    },
+    {
+      "sequence": 5,
+      "action": "run",
+      "stage": "overlap",
+      "revision": 1,
+      "detail": "Evidence matrix"
+    },
+    {
+      "sequence": 6,
+      "action": "run",
+      "stage": "novelty",
+      "revision": 1,
+      "detail": "Review queue"
+    },
+    {
+      "sequence": 7,
+      "action": "run",
+      "stage": "inventive",
+      "revision": 1,
+      "detail": "Combination review"
+    },
+    {
+      "sequence": 8,
+      "action": "run",
+      "stage": "patentability",
+      "revision": 1,
+      "detail": "Counsel checklist"
+    },
+    {
+      "sequence": 9,
+      "action": "run",
+      "stage": "strategy",
+      "revision": 1,
+      "detail": "Route plan"
+    },
+    {
+      "sequence": 10,
+      "action": "run",
+      "stage": "claims",
+      "revision": 1,
+      "detail": "Claim draft"
+    },
+    {
+      "sequence": 11,
+      "action": "run",
+      "stage": "draft",
+      "revision": 1,
+      "detail": "Draft specification"
+    },
+    {
+      "sequence": 12,
+      "action": "approval",
+      "stage": "filing",
+      "revision": 1,
+      "detail": "Local simulated checkpoint only."
+    },
+    {
+      "sequence": 13,
+      "action": "run",
+      "stage": "filing",
+      "revision": 1,
+      "detail": "Simulated filing record"
+    },
+    {
+      "sequence": 14,
+      "action": "run",
+      "stage": "publication",
+      "revision": 1,
+      "detail": "Mock docket"
+    },
+    {
+      "sequence": 15,
+      "action": "run",
+      "stage": "office",
+      "revision": 1,
+      "detail": "Mock office action"
+    },
+    {
+      "sequence": 16,
+      "action": "approval",
+      "stage": "response",
+      "revision": 1,
+      "detail": "Local simulated checkpoint only."
+    },
+    {
+      "sequence": 17,
+      "action": "run",
+      "stage": "response",
+      "revision": 1,
+      "detail": "Response draft"
+    },
+    {
+      "sequence": 18,
+      "action": "approval",
+      "stage": "decision",
+      "revision": 1,
+      "detail": "Local simulated checkpoint only."
+    },
+    {
+      "sequence": 19,
+      "action": "run",
+      "stage": "decision",
+      "revision": 1,
+      "detail": "Outcome record"
+    },
+    {
+      "sequence": 20,
+      "action": "run",
+      "stage": "portfolio",
+      "revision": 1,
+      "detail": "Portfolio register"
+    },
+    {
+      "sequence": 21,
+      "action": "run",
+      "stage": "monitor",
+      "revision": 1,
+      "detail": "Watchlist report"
+    },
+    {
+      "sequence": 22,
+      "action": "run",
+      "stage": "fto",
+      "revision": 1,
+      "detail": "Protection review"
+    },
+    {
+      "sequence": 23,
+      "action": "run",
+      "stage": "valuation",
+      "revision": 1,
+      "detail": "Scenario analysis"
+    },
+    {
+      "sequence": 24,
+      "action": "approval",
+      "stage": "licensing",
+      "revision": 1,
+      "detail": "Local simulated checkpoint only."
+    },
+    {
+      "sequence": 25,
+      "action": "run",
+      "stage": "licensing",
+      "revision": 1,
+      "detail": "Commercial plan"
+    },
+    {
+      "sequence": 26,
+      "action": "approval",
+      "stage": "maintenance",
+      "revision": 1,
+      "detail": "Local simulated checkpoint only."
+    },
+    {
+      "sequence": 27,
+      "action": "run",
+      "stage": "maintenance",
+      "revision": 1,
+      "detail": "Reminder schedule"
+    },
+    {
+      "sequence": 28,
+      "action": "run",
+      "stage": "evolution",
+      "revision": 1,
+      "detail": "Follow-on review"
+    },
+    {
+      "sequence": 29,
+      "action": "run",
+      "stage": "audit",
+      "revision": 1,
+      "detail": "Lifecycle dossier"
+    }
+  ],
+  "sources": {
+    "process": "https://www.uspto.gov/patents/basics/patent-process-overview",
+    "apply": "https://www.uspto.gov/patents/basics/apply",
+    "pct": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+    "fees": "https://www.uspto.gov/learning-and-resources/fees-and-payment/fees-payments-faqs"
+  },
+  "limits": [
+    "Offline deterministic roles, not live LLM agents.",
+    "Curated patent records; no comprehensive or live search.",
+    "Legal, examination, filing, grant, protection, royalties and maintenance are educational scenarios and not legal/financial advice."
+  ]
+}
