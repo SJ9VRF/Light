@@ -1,5 +1,5 @@
 # LIGHT — The Agentic Operating System for Invention & Intellectual Property
-**Version 3.0.0 | December 2026 | Aura Yavary, Inventor & Founder**
+**Interface release 3.4 | December 2026 | Aura Yavary, Inventor & Founder**
 Contact: auraarefehy@gmail.com · Repository: https://github.com/SJ9VRF/Light
 
 An interactive end-to-end **patent lifecycle prototype** for a hypothetical robotic gripper. It combines a curated patent evidence audit, editable case artifacts, review gates, simulated prosecution and post-grant asset/economics workflows. It runs entirely in the browser, with no API, installation, account, server or dependency downloads.
@@ -47,3 +47,15 @@ The agent roles are deterministic and local, not autonomous LLM agents. No live 
 4. Open the URL in a private window: run the sample, check 24/24, inspect evidence/claims/office action, export an audit. Use the confirmed URL in the meetup form. The repository link is distinct from the website.
 
 The files in this release are intended for the founder's review and repository; no software license is asserted on the founder's behalf.
+
+### Interface release 3.1
+Redesigned responsive landing page and separate full-screen workspace, compact navigation by lifecycle group, and five genuine demo shortcuts. Launch preserves an existing local case; explicit Run sample lifecycle is the replace operation. The v3.0.0 deterministic engine and its 56 tests are unchanged. The hero photograph is an AI-generated illustration of the fictional sample invention, not evidence of a manufactured device.
+
+### Interface release 3.2
+Restored the original LIGHT gold identity (#E8C77D), preserving the redesigned landing page, layout and all 24 stages. Darker gold is used for text on white to preserve contrast. The engine, sample data and test suite are unchanged.
+
+## Presentation mode
+Open the website or index.html, then choose Start 2-minute walkthrough. Use Previous output and Next output to explore the five computed sample outputs; the final button opens the full case workspace. No API, installation, sign-in or external requests are needed to run.
+
+## Deploy on GitHub Pages
+Upload the contents of this ZIP to the repository root. Enable Pages from the main branch, root folder. Run tests with `node --test tests/*.cjs`.

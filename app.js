@@ -1,4 +1,6 @@
 (()=>{'use strict';const L=Lifecycle,E=Light,$=id=>document.getElementById(id),key='light-lifecycle-3-workspace';let S=L.create(),storage=true;try{const raw=localStorage.getItem(key);if(raw)S=L.restore(JSON.parse(raw))}catch(e){storage=false}
+let expandedGroups=new Set([L.stage(S.current).group]);
+const stageGroups=[...new Set(L.STAGES.map(t=>t.group))];
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined&&txt!==null)x.textContent=String(txt);return x};
 const clear=x=>x.replaceChildren(), titleCase=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,x=>x.toUpperCase());
 const usd=x=>Number(x).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
@@ -9,18 +11,20 @@ route:['Illustrative filing route','select',['US utility','US utility + evaluate
 function persist(){try{localStorage.setItem(key,JSON.stringify(S));storage=true}catch(e){storage=false}$('local-status').textContent=storage?'Saved on this browser':'In-memory only; export to retain'}
 function msg(text=''){$('error').textContent=text}
 function update(k,v){try{if(L.update(S,k,v)){persist();renderMeta();renderResult();renderControls();renderRail()}msg()}catch(e){msg(e.message)}}
-function selection(ids){S.current=ids;persist();renderAll();if(window.innerWidth<=740){const a=document.querySelector('.stage-link.active');a?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}}
-function makeNav(){clear($('stages'));let group='';for(const t of L.STAGES){if(t.group!==group){group=t.group;$('stages').append(el('div','group-label',group))}const state=L.status(S,t.id),btn=el('button','stage-link '+state+(S.current===t.id?' active':''));btn.type='button';btn.setAttribute('aria-current',S.current===t.id?'step':'false');btn.append(el('span','dot',state==='complete'?'✓':state==='locked'?'·':t.index+1),el('span','',t.title));btn.addEventListener('click',()=>selection(t.id));$('stages').append(btn)}}
-function renderMeta(){const done=Object.keys(S.outputs).length;$('case-title').textContent=S.inputs.title||'Untitled invention';$('case-id').textContent=S.caseId+' · fictional case';$('completion').textContent=done+' / '+L.STAGES.length;$('progress-fill').style.width=done/L.STAGES.length*100+'%';$('revision').textContent='v'+S.revision;$('local-status').textContent=storage?'Saved on this browser':'In-memory only; export to retain';makeNav()}
+function showRoute(){const workspace=location.hash==='#workspace',present=location.hash==='#present';$('workspace').hidden=!workspace;$('landing').hidden=workspace;document.body.classList.toggle('workspace-mode',workspace);document.body.classList.toggle('presentation-mode',present);$('presentation-intro').hidden=!present;$('tour-controls').hidden=!present;$('nav-demo').textContent=workspace?'Overview':present?'Open workspace':'Launch demo';if(workspace||present||location.hash==='#top'||!location.hash){window.scrollTo({top:0,behavior:'instant'})}else if(['#lifecycle','#method'].includes(location.hash)){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}))}}
+function openWorkspace(){if(location.hash!=='#workspace'){location.hash='workspace';showRoute()}else{$('workspace').hidden=false;$('landing').hidden=true;document.body.classList.add('workspace-mode')}}
+function selection(ids){S.current=ids;expandedGroups.add(L.stage(ids).group);persist();renderAll();if(window.innerWidth<=800){document.querySelector('.sidebar').classList.remove('expanded');$('toggle-stages').setAttribute('aria-expanded','false');$('toggle-stages').textContent='Browse stages'} }
+function makeNav(){const nav=$('stages'),mobile=$('mobile-stage');clear(nav);clear(mobile);for(const group of stageGroups){const specs=L.STAGES.filter(t=>t.group===group),groupBox=el('div','nav-group'),count=specs.filter(t=>S.outputs[t.id]).length,open=expandedGroups.has(group);const toggle=el('button','group-toggle');toggle.type='button';toggle.setAttribute('aria-expanded',String(open));const end=el('span','group-end');end.append(el('span','',count+'/'+specs.length),el('span','chevron'));toggle.append(el('span','',group),end);toggle.onclick=()=>{if(expandedGroups.has(group))expandedGroups.delete(group);else expandedGroups.add(group);makeNav()};groupBox.append(toggle);const list=el('div','group-stages');list.hidden=!open;const optgroup=el('optgroup');optgroup.label=group;for(const t of specs){const state=L.status(S,t.id),btn=el('button','stage-link '+state+(S.current===t.id?' active':''));btn.type='button';btn.setAttribute('aria-current',S.current===t.id?'step':'false');btn.append(el('span','dot',state==='complete'?'✓':state==='locked'?'·':t.index+1),el('span','',t.title));btn.onclick=()=>selection(t.id);list.append(btn);const opt=el('option','',(state==='complete'?'✓ ':'')+(t.index+1)+'. '+t.title);opt.value=t.id;optgroup.append(opt)}groupBox.append(list);nav.append(groupBox);mobile.append(optgroup)}mobile.value=S.current;$('sidebar-count').textContent=Object.keys(S.outputs).length+' of '+L.STAGES.length+' artifacts';document.querySelectorAll('[data-quick]').forEach(b=>{b.classList.toggle('active',b.dataset.quick===S.current);b.setAttribute('aria-pressed',String(b.dataset.quick===S.current))})}
+function renderMeta(){const done=Object.keys(S.outputs).length;$('case-title').textContent=S.inputs.title||'Untitled invention';$('case-id').textContent=S.caseId+' · fictional case';$('completion').textContent=done+' / '+L.STAGES.length;$('progress-fill').style.width=done/L.STAGES.length*100+'%';$('progress-fill').parentElement.setAttribute('aria-valuenow',String(done));$('revision').textContent='v'+S.revision;$('local-status').textContent=storage?'Saved on this browser':'Saved in memory only';makeNav()}
 function field(name){const info=config[name];if(!info)return null;const [label,type,opts,max,step]=info,w=el('div','field'),lab=el('label','',label),id='input-'+name;lab.htmlFor=id;let x;
  if(type==='textarea')x=el('textarea');else if(type==='select'){x=el('select');for(const v of opts){const o=el('option','',v);o.value=v;x.append(o)}}else{x=el('input');x.type=type;if(type==='number'){x.min=opts;x.max=max;x.step=step}}x.id=id;x.value=S.inputs[name];x.setAttribute('data-field',name);x.addEventListener('change',()=>update(name,type==='number'?x.value:x.value));w.append(lab,x);if(name==='claimOverride')w.append(el('p','field-note','Leave blank to generate an illustrative skeleton from the feature register.'));if(name==='grantDate')w.append(el('p','field-note','Used only for the hypothetical grant outcome.'));return w}
 function referenceForm(){const w=el('div','field');w.append(el('label','','Reference set'),el('p','field-note','Three curated patent publications. Select sources or add public excerpts; text is not full claims.'));for(const doc of S.inputs.references){const lab=el('label','checkbox-label'),c=el('input');c.type='checkbox';c.checked=S.inputs.active.includes(doc.id);c.addEventListener('change',()=>update('active',c.checked?[...S.inputs.active,doc.id]:S.inputs.active.filter(x=>x!==doc.id)));const desc=el('span');desc.append(el('b','',doc.id+' · '+doc.title),el('small','',doc.date||'Date unknown'));lab.append(c,desc);w.append(lab)}
 const cutoff=el('input');cutoff.type='date';cutoff.id='cutoff';cutoff.value=S.inputs.cutoff;cutoff.addEventListener('change',()=>update('cutoff',cutoff.value));const cutoffLabel=el('label','','Optional publication-date cutoff');cutoffLabel.htmlFor='cutoff';w.append(cutoffLabel,cutoff,el('p','field-note','This is a publication filter, not a legal priority-date determination.'));
 const d=el('details'),sum=el('summary','','Add public reference text');d.append(sum);let fields={};for(const [k,label,type] of [['id','Reference identifier','text'],['title','Title','text'],['date','Publication date','date'],['url','HTTPS source link','url'],['summary','Public summary or excerpt','textarea']]){const ww=el('div','field'),l=el('label','',label),x=el(type==='textarea'?'textarea':'input');if(type!=='textarea')x.type=type;x.id='ref-'+k;l.htmlFor=x.id;fields[k]=x;ww.append(l,x);d.append(ww)}const b=el('button','button secondary','Add reference');b.type='button';b.onclick=()=>{try{const doc=Object.fromEntries(Object.entries(fields).map(([k,x])=>[k,x.value]));L.addReference(S,doc);persist();renderAll();msg()}catch(e){msg(e.message)}};d.append(b);w.append(d);return w}
-function form(){const w=$('form-area');clear(w);if(S.current==='references'){w.append(referenceForm());return}for(const k of L.fields[S.current]){const x=field(k);if(x)w.append(x)}if(!w.children.length)w.append(el('p','field-note','This stage consumes its upstream artifacts. Run it to generate a new record.'))}
+function form(){const w=$('form-area');clear(w);if(S.current==='references'){w.append(referenceForm());return}for(const k of L.fields[S.current]){const x=field(k);if(x)w.append(x)}if(!w.children.length&&!S.outputs[S.current])w.append(el('p','field-note','Complete the preceding stage to generate this artifact.'))}
 function renderControls(){const t=L.stage(S.current),state=L.status(S,t.id);$('stage-crumb').textContent=t.group+' / Stage '+(t.index+1)+' of '+L.STAGES.length;$('stage-title').textContent=t.title;$('stage-goal').textContent=t.goal;$('stage-mode').textContent=modeName(t.mode);$('stage-mode').className='pill '+t.mode;$('dependency').textContent=t.previous?'Dependency: '+L.stage(t.previous).artifact+(S.outputs[t.previous]?' · ready':' · complete previous stage first'):'Start with a fictional or public technical concept.';
 let gate=$('gate-area');clear(gate);if(L.GATES.has(t.id)){const div=el('div','gate',S.approvals[t.id]?'Local simulation checkpoint approved.':'Human review checkpoint — approve only the demonstration step. No external filing, payment, agreement or legal decision.');if(!S.approvals[t.id]){const b=el('button','button secondary','Approve simulation');b.disabled=state==='locked';b.onclick=()=>{try{L.approve(S,t.id);persist();renderControls();renderRail();msg()}catch(e){msg(e.message)}};div.append(el('br'),b)}gate.append(div)}
-$('run').disabled=state!=='ready'||(L.GATES.has(t.id)&&!S.approvals[t.id]);$('run').textContent=state==='complete'?'Artifact generated':'Run stage';$('next').disabled=state!=='complete'||t.index===L.STAGES.length-1;$('status').textContent=state==='locked'?'Waiting on dependency':state==='complete'?'Complete · revision '+S.outputs[t.id].revision:'Ready for local execution';}
+$('run').disabled=state!=='ready'||(L.GATES.has(t.id)&&!S.approvals[t.id]);$('run').textContent=state==='complete'?'Generated':'Run stage';$('next').disabled=state!=='complete'||t.index===L.STAGES.length-1;$('status').textContent=state==='locked'?'Waiting on dependency':state==='complete'?'Complete · revision '+S.outputs[t.id].revision:'Ready for local execution';}
 function outputValue(v,level=0){const wrap=el('div','');if(v===null||v===undefined){wrap.append(el('div','value','Not available'));return wrap}if(typeof v!=='object'){wrap.append(el('div','value',typeof v==='boolean'?(v?'Yes':'No'):typeof v==='number'?Number(v.toFixed(4)).toLocaleString('en-US'):v));return wrap}if(Array.isArray(v)){if(!v.length){wrap.append(el('div','value','None'));return wrap}if(v.every(x=>x===null||typeof x!=='object')){const list=el('ul','output-list');v.forEach(x=>list.append(el('li','',x===null?'Not available':String(x))));wrap.append(list)}else{const group=el('div','output-cards');for(const x of v){const d=el('div');d.append(outputValue(x,level+1));group.append(d)}wrap.append(group)}return wrap}
 for(const [k,x] of Object.entries(v)){const row=el('div','kv');row.append(el('span','kv-label',titleCase(k)),outputValue(x,level+1));wrap.append(row)}return wrap}
 function link(url,label=url){const a=el('a','',label);try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return el('span','value',label);a.href=u.href;a.target='_blank';a.rel='noreferrer';a.style.color='var(--accent)'}catch{return el('span','value',label)}return a}
@@ -37,9 +41,74 @@ function commitCurrent(){for(const x of document.querySelectorAll('[data-field]'
 function download(name,content,type='text/plain'){const a=el('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('run').onclick=()=>{try{commitCurrent();L.run(S,S.current);persist();renderAll()}catch(e){persist();renderMeta();renderControls();renderRail();renderResult();msg(e.message)}};
 $('next').onclick=()=>{const t=L.stage(S.current);if(t.index<L.STAGES.length-1)selection(L.STAGES[t.index+1].id)};
-function guide(){if((Object.keys(S.outputs).length||S.revision>1)&&!confirm('Replace the current local workspace with the fictional sample? Export first if needed.'))return;try{S=L.runAll();S.current='overlap';persist();renderAll();$('workspace').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){msg(e.message)}}
-$('guide').onclick=guide;$('guide-top').onclick=guide;$('reset').onclick=()=>{if(confirm('Reset this local fictional case and clear its current history? Export first if needed.')){S=L.create();persist();renderAll()}};
+function guide(force=true,target='overlap'){if(force&&(Object.keys(S.outputs).length||S.revision>1)&&!confirm('Replace the current local workspace with the fictional sample? Export first if needed.'))return;try{if(force||(!Object.keys(S.outputs).length&&S.revision===1)){S=L.runAll()}expandedGroups=new Set([L.stage(target).group]);S.current=target;persist();openWorkspace();renderAll();window.scrollTo({top:0,behavior:'instant'})}catch(e){msg(e.message)}}
+$('guide').onclick=()=>guide(true);$('guide-top').onclick=()=>guide(false);$('nav-demo').onclick=()=>{if(location.hash==='#workspace'){location.hash='top';showRoute()}else guide(false)};
+$('mobile-stage').onchange=e=>selection(e.target.value);
+$('toggle-stages').onclick=()=>{const sidebar=document.querySelector('.sidebar'),open=sidebar.classList.toggle('expanded');$('toggle-stages').setAttribute('aria-expanded',String(open));$('toggle-stages').textContent=open?'Hide stages':'Browse stages'};
+document.querySelectorAll('[data-open-stage]').forEach(b=>b.onclick=()=>guide(false,b.dataset.openStage));
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{selection(b.dataset.quick);if(window.innerWidth<=800)document.querySelector('.stage-panel').scrollIntoView({block:'start',behavior:'smooth'})});
+window.addEventListener('hashchange',showRoute);
+$('reset').onclick=()=>{if(confirm('Reset this local fictional case and clear its current history? Export first if needed.')){S=L.create();expandedGroups=new Set([L.stage(S.current).group]);persist();renderAll()}};
 $('export-json').onclick=()=>download('LIGHT_Lifecycle_Audit.json',JSON.stringify(L.exportState(S),null,2),'application/json');$('export-md').onclick=()=>download('LIGHT_Lifecycle_Dossier.md',L.report(S),'text/markdown');
 $('show-history').onclick=()=>{const d=$('history-content');clear(d);d.append(el('p','',S.history.length+' archived invalidated artifacts, '+S.log.length+' recorded actions.'));d.append(table(['#','Stage','Action','Revision','Detail'],S.log.map(l=>[l.sequence,L.stage(l.stage).title,l.action,l.revision,l.detail])));if(S.history.length)d.append(el('h3','','Archived artifacts'),table(['Stage','Revision','Reason'],S.history.map(h=>[L.stage(h.stage).title,h.revision,h.reason])));$('history-dialog').showModal()};$('close-history').onclick=()=>$('history-dialog').close();
-persist();renderAll();
+/* A real read-only preview: the landing view uses a fresh sample, not the user's workspace. */
+let proofSample,proofId='overlap';
+const tourSteps=[
+ {id:'overlap',text:'Compare technical features with terms from selected patent publications. The result is a reviewable evidence matrix, not a legal novelty finding.'},
+ {id:'claims',text:'Move from the feature register to an editable illustrative claim skeleton with dependencies on earlier artifacts.'},
+ {id:'office',text:'Simulate an examination issue tied to the case evidence. The workspace supports a draft response and review checkpoints.'},
+ {id:'valuation',text:'Explore assumption-driven IP economics using hypothetical cash flows and royalties.'},
+ {id:'audit',text:'Close the loop with a dossier of 24 connected stages, revision history and explicit review decisions.'}
+];
+function updateTour(id){
+  const i=tourSteps.findIndex(t=>t.id===id);
+  if(i<0)return;
+  proofId=id;
+  $('tour-step').textContent='Output '+(i+1)+' of '+tourSteps.length;
+  $('tour-description').textContent=tourSteps[i].text;
+  $('tour-prev').disabled=i===0;
+  $('tour-next').textContent=i===tourSteps.length-1?'Open full workspace':'Next output';
+  const dots=$('tour-dots');clear(dots);
+  tourSteps.forEach((t,j)=>{const b=el('button','tour-dot'+(j===i?' current':''));b.type='button';b.setAttribute('aria-label','Show output '+(j+1));b.setAttribute('aria-current',j===i?'step':'false');b.onclick=()=>renderProof(t.id);dots.append(b)});
+}
+function renderProof(id){
+ try{
+  if(!proofSample)proofSample=L.runAll();
+  const a=proofSample.outputs[id],root=$('proof-content');clear(root);
+  const heading=el('div','proof-heading'),headingCopy=el('div'),mode=el('span','proof-mode',modeName(a.mode));
+  headingCopy.append(el('h3','',a.artifact),el('p','',L.stage(id).goal));heading.append(headingCopy,mode);root.append(heading);
+  $('proof-completion').textContent=Object.keys(proofSample.outputs).length+' / '+L.STAGES.length;
+  $('proof-artifacts').textContent=Object.keys(proofSample.outputs).length;
+  $('proof-refs').textContent=proofSample.outputs.overlap.data.reference_count;
+  $('proof-gates').textContent=Object.keys(proofSample.approvals).length;
+  $('proof-fill').style.width=100*Object.keys(proofSample.outputs).length/L.STAGES.length+'%';
+  $('proof-mode').textContent=id==='office'?'Simulated examination':'Sample run';
+  document.querySelectorAll('[data-proof]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.proof===id)));updateTour(id);
+  const d=a.data;
+  if(id==='overlap'){
+    root.append(table(['Technical feature',...d.references.map((r,i)=>'R'+(i+1))],d.rows.map(r=>[r.feature,...d.references.map(x=>{const n=Math.round(r.matches.find(z=>z.id===x.id).coverage*100);return {value:n+'%',cls:'heat '+(n===100?'high':n>0?'mid':'low')}})])));
+    root.append(el('p','proof-caption','Normalized term overlap across three curated patent records. Matching terms are not a legal novelty finding.'));
+    const sources=el('div','proof-sources');d.references.forEach((r,i)=>sources.append(link(r.url,'R'+(i+1)+' · '+r.id)));root.append(sources);
+  }else if(id==='claims'){
+    root.append(el('pre','proof-text',d.claimText),el('p','proof-caption','Illustrative draft linked to technical features; professional review required.'));
+  }else if(id==='office'){
+    root.append(el('p','proof-warning',d.label),outputValue({noticeDate:d.noticeDate,issue:d.issue,illustrativeReference:d.illustrativeReference,review:d.review}));
+  }else if(id==='valuation'){
+    root.append(el('div','proof-value',usd(d.illustrativeNPV)),el('p','proof-caption','Illustrative net present value using hypothetical assumptions only.'));
+    const max=Math.max(1,...d.cashflows.map(r=>Math.abs(r.presentValue)));
+    for(const r of d.cashflows){const line=el('div','chartrow'),bar=el('div','bar'),f=el('span');f.style.width=Math.abs(r.presentValue)/max*100+'%';bar.append(f);line.append(el('span','','Year '+r.year),bar,el('span','',usd(r.presentValue)));root.append(line)}
+  }else if(id==='audit'){
+    root.append(el('div','proof-value',d.artifactCount+' artifacts'),el('p','proof-caption','All sample stages generated, each with a revision and dependencies.'));
+    root.append(table(['Stage','Artifact','Revision'],d.records.slice(0,4).map(x=>[x.stage,x.artifact,x.revision])));
+  }
+  const open=el('button','button secondary proof-explore','Explore '+a.artifact.toLowerCase());open.onclick=()=>guide(false,id);root.append(open);
+ }catch(e){$('proof-content').textContent='Sample preview unavailable. Launch the interactive workspace to continue.';}
+}
+document.querySelectorAll('[data-proof]').forEach(b=>b.onclick=()=>renderProof(b.dataset.proof));
+$('walkthrough-top').onclick=()=>{renderProof('overlap');location.hash='present';showRoute()};
+$('exit-tour').onclick=()=>{location.hash='top';showRoute()};
+$('tour-prev').onclick=()=>{const i=tourSteps.findIndex(t=>t.id===proofId);if(i>0)renderProof(tourSteps[i-1].id)};
+$('tour-next').onclick=()=>{const i=tourSteps.findIndex(t=>t.id===proofId);if(i===tourSteps.length-1)guide(false,'audit');else renderProof(tourSteps[i+1].id)};
+renderProof('overlap');
+persist();renderAll();showRoute();
 })();

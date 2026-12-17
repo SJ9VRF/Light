@@ -1,21 +1,87 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LIGHT — The Agentic Operating System for Invention &amp; Intellectual Property</title>
-<meta name="description" content="An offline interactive prototype of the invention and patent lifecycle."><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="header-inner"><a class="brand" href="#top"><span class="brand-mark"></span>LIGHT<span class="version">3.0</span></a><nav><a href="#workspace">Workspace</a><a href="#method">Methodology</a><a href="https://github.com/SJ9VRF/Light" target="_blank" rel="noreferrer">Repository</a></nav><span class="header-status"><i></i>Local execution</span></div></header>
+<meta name="description" content="Explore the invention and patent lifecycle in a connected interactive workspace."><meta name="theme-color" content="#0b0b0c"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="#top" aria-label="LIGHT home"><span class="brand-mark" aria-hidden="true"></span><span>LIGHT</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a href="#top">Overview</a><a href="#lifecycle">Lifecycle</a><a href="#method">Architecture</a><a href="https://github.com/SJ9VRF/Light" target="_blank" rel="noreferrer">GitHub</a></nav>
+  <button class="button primary header-cta" id="nav-demo">Launch demo</button>
+</div></header>
 <main id="top">
-<section class="hero"><div><h1>LIGHT<span>The Agentic Operating System for Invention &amp; Intellectual Property</span></h1><p>One connected workspace for invention disclosure, patent evidence, application preparation, simulated examination and IP asset management.</p><div class="hero-actions"><a class="button primary" href="#workspace" id="start">Open workspace</a><button class="button secondary" id="guide-top">Run sample lifecycle</button></div><p class="owner">Aura Yavary · Inventor &amp; Founder · December 2026</p></div>
-<div class="hero-graphic"><div class="graphic-head"><span>WORKFLOW ARCHITECTURE</span><span>24 stages</span></div><div class="graphic-row"><div>Invention</div><div>Evidence &amp; claims</div></div><div class="connector"></div><div class="graphic-main"><small>MASTER ORCHESTRATOR</small><strong>Case state &amp; dependency graph</strong><p>Artifacts, approvals and version history</p></div><div class="connector"></div><div class="graphic-row"><div>Filing &amp; examination</div><div>Assets &amp; economics</div></div><div class="graphic-footer"><span><i></i> Local persistence</span><span>Human review checkpoints</span></div></div></section>
-<div class="scope-banner"><strong>Prototype boundary</strong><span>Deterministic roles and curated real patent references. Filing, examination, grant and legal decisions are explicitly simulated. No live patent-office action or API.</span></div>
-<section id="workspace" aria-label="Interactive lifecycle workspace">
-<div class="workspace-heading"><div><small class="kicker">INTERACTIVE WORKSPACE</small><h2>Patent lifecycle</h2><p>Use the fictional robotic gripper case, or edit the public example and rerun its dependent stages.</p></div><div class="actions"><button id="guide" class="button primary">Run sample lifecycle</button><button id="reset" class="button secondary">Reset</button></div></div>
-<div class="case-strip"><div><small>CASE</small><strong id="case-title">Adaptive robotic gripper</strong><span id="case-id"></span></div><div><small>COMPLETED</small><strong id="completion"></strong><div class="progress" aria-label="Workflow progress"><div id="progress-fill"></div></div></div><div><small>REVISION</small><strong id="revision"></strong><span id="local-status"></span></div><div class="export-actions"><button id="export-json" class="button secondary">Export JSON</button><button id="export-md" class="button secondary">Export dossier</button></div></div>
-<div class="workbench">
-<aside class="sidebar"><div class="sidebar-top"><strong>Lifecycle stages</strong><small>Choose a stage</small></div><nav id="stages" aria-label="Lifecycle stages"></nav></aside>
-<article class="stage-panel"><div class="stage-header"><div><div id="stage-crumb" class="kicker"></div><h3 id="stage-title"></h3><p id="stage-goal"></p></div><span id="stage-mode" class="pill"></span></div><div id="dependency" class="dependency"></div><div id="form-area"></div><div id="gate-area"></div><div class="stage-actions"><button class="button primary" id="run">Run stage</button><button class="button secondary" id="next">Next stage</button><span class="status" id="status"></span></div><div id="error" role="alert" class="error"></div><section id="result" class="result" aria-live="polite"></section></article>
-<aside class="rail"><div class="rail-card"><small class="kicker">CASE STATE</small><h3 id="rail-case">Active workspace</h3><div id="case-summary"></div></div><div class="rail-card"><small class="kicker">WORKFLOW ROLE</small><h3 id="agent"></h3><p id="agent-desc"></p><div class="mini-graph"><span>Prior artifact</span><b>↓</b><span id="current-artifact"></span><b>↓</b><span>Dependent stages</span></div></div><div class="rail-card"><small class="kicker">WORKSPACE HISTORY</small><div id="audit-log"></div><button class="button secondary wide" id="show-history">View full audit</button></div></aside>
-</div></section>
-<section id="method"><div class="method-copy"><h2>Implementation &amp; boundaries</h2><p>LIGHT uses local, deterministic computational roles. The orchestrator enforces predecessor dependencies, records simulated approval checkpoints, and invalidates dependent artifacts when a relevant input changes.</p><p>The evidence module screens normalized terms in a small, curated source set. Patentability, filing, prosecution, grant, licensing, monitoring, and docketing are modeled workflows, not real legal services or official actions. Never enter confidential or unpublished invention material.</p></div><div class="method-links"><h3>Patent process references</h3><a href="https://www.uspto.gov/patents/basics/patent-process-overview" target="_blank" rel="noreferrer">USPTO — Patent process overview</a><a href="https://www.uspto.gov/patents/basics/apply" target="_blank" rel="noreferrer">USPTO — Examination and application</a><a href="https://www.wipo.int/en/web/pct-system/faqs/faqs" target="_blank" rel="noreferrer">WIPO — PCT international procedure</a><a href="https://www.uspto.gov/learning-and-resources/fees-and-payment/fees-payments-faqs" target="_blank" rel="noreferrer">USPTO — Fees and maintenance</a><a href="mailto:auraarefehy@gmail.com">Contact Aura Yavary</a></div></section>
-</main><footer>LIGHT · Independent technical prototype · Not affiliated with or endorsed by OpenAI, USPTO, WIPO or the founder’s employers.</footer>
+<div id="landing" class="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>The Agentic Operating System for <span>Invention &amp; Intellectual Property</span></h1>
+      <p class="hero-lede">Turn a technical concept into a traceable patent case, from prior-art evidence and claim drafts to prosecution scenarios and IP management.</p>
+      <div class="hero-actions"><button class="button primary hero-button" id="walkthrough-top">Start 2-minute walkthrough</button><button class="button secondary hero-button" id="guide-top">Open interactive workspace</button></div>
+      <div class="hero-signature"><strong>Aura Yavary</strong><span>Inventor &amp; Founder</span><a href="https://github.com/SJ9VRF/Light" target="_blank" rel="noreferrer">Repository</a></div>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-image"><img src="gripper-hero.webp" alt="AI-generated engineering illustration of a robotic gripper holding a sphere"><div class="image-tag">Fictional invention</div></div>
+      <figcaption><div><strong>Adaptive robotic gripper</strong><span>Start with a technical disclosure.</span></div><div class="feature-tags"><span>Tactile sensing</span><span>Slip feedback</span></div></figcaption>
+    </figure>
+  </section>
+  <section class="preview-intro" id="live-demo">
+    <div><h2>One case. A connected lifecycle.</h2><p>Explore five outputs generated by the local demonstration engine.</p></div>
+    <div class="sample-summary"><strong>24</strong><span>connected<br>stages</span></div>
+  </section>
+  <div id="presentation-intro" class="presentation-intro" hidden>
+    <div><span class="presentation-label">LIGHT / Interactive demonstration</span><h2>From invention to intellectual property</h2><p id="tour-description"></p></div><div class="tour-track"><div class="tour-topline"><strong id="tour-step" aria-live="polite"></strong><button class="button secondary" id="exit-tour">Exit walkthrough</button></div><div class="tour-controls" id="tour-controls" hidden><button class="button secondary" id="tour-prev">Previous output</button><div id="tour-dots" class="tour-dots" aria-label="Walkthrough progress"></div><button class="button primary" id="tour-next">Next output</button></div></div>
+  </div>
+  <section class="product-proof" id="proof-panel" aria-label="Interactive sample outputs">
+    <div class="proof-chrome">
+      <div class="proof-case"><span class="case-glyph" aria-hidden="true">L</span><div><strong>Adaptive robotic gripper</strong><span>Fictional sample case</span></div></div>
+      <div class="proof-chrome-right"><span><i></i> Local execution</span><button class="button secondary proof-open" data-open-stage="overlap">Open workspace</button></div>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-side">
+        <div class="proof-progress"><div><span>Lifecycle progress</span><strong id="proof-completion">—</strong></div><div class="proof-track"><span id="proof-fill"></span></div></div>
+        <div class="proof-nav" aria-label="Preview an artifact"><span>Sample artifacts</span>
+          <button type="button" data-proof="overlap" aria-pressed="true">Evidence matrix</button>
+          <button type="button" data-proof="claims" aria-pressed="false">Claim draft</button>
+          <button type="button" data-proof="office" aria-pressed="false">Office action</button>
+          <button type="button" data-proof="valuation" aria-pressed="false">Valuation scenarios</button>
+          <button type="button" data-proof="audit" aria-pressed="false">Lifecycle audit</button>
+        </div>
+      </div>
+      <div class="proof-main" id="proof-content" aria-live="polite"></div>
+      <aside class="proof-inspector"><div class="proof-mode" id="proof-mode"></div><h3>Case state</h3><dl><div><dt>Generated stages</dt><dd id="proof-artifacts">—</dd></div><div><dt>Public references</dt><dd id="proof-refs">—</dd></div><div><dt>Review gates</dt><dd id="proof-gates">—</dd></div><div><dt>Software tests</dt><dd>56 passed</dd></div></dl><span class="proof-note">Deterministic engine. Filing and examination are simulated.</span></aside>
+    </div>
+    <div class="proof-footer"><span>Interactive sample computed locally in your browser.</span><span>No API or installation.</span></div>
+    
+  </section>
+  <section class="coverage" id="lifecycle">
+    <div class="section-heading"><div><h2>The complete patent lifecycle.</h2></div><p>Explore a connected sequence of reviewable artifacts. Each stage reads the case state, produces an output and records dependencies.</p></div>
+    <div class="coverage-grid" id="coverage-grid">
+      <button class="coverage-card" data-open-stage="discover"><span class="coverage-index">01–03</span><h3>Invention</h3><p>Discovery, disclosure and technical feature decomposition.</p><span class="coverage-foot">3 stages</span></button>
+      <button class="coverage-card" data-open-stage="references"><span class="coverage-index">04–08</span><h3>Patent intelligence</h3><p>Selected prior art, lexical evidence and expert review questions.</p><span class="coverage-foot">5 stages</span></button>
+      <button class="coverage-card" data-open-stage="strategy"><span class="coverage-index">09–11</span><h3>Patent engineering</h3><p>Filing strategy, structured claim skeletons and draft specification.</p><span class="coverage-foot">3 stages</span></button>
+      <button class="coverage-card" data-open-stage="filing"><span class="coverage-index">12–16</span><h3>Filing &amp; examination</h3><p>Fictional filing, docket, office action, response and outcome.</p><span class="coverage-foot">5 stages · simulated</span></button>
+      <button class="coverage-card" data-open-stage="portfolio"><span class="coverage-index">17–19</span><h3>IP asset management</h3><p>Portfolio register, supplied-text monitoring and protection review.</p><span class="coverage-foot">3 stages</span></button>
+      <button class="coverage-card" data-open-stage="valuation"><span class="coverage-index">20–21</span><h3>IP economics</h3><p>Assumption-driven valuation, licensing and commercialization.</p><span class="coverage-foot">2 stages</span></button>
+      <button class="coverage-card" data-open-stage="maintenance"><span class="coverage-index">22–23</span><h3>Post-grant</h3><p>Illustrative maintenance, upkeep and follow-on inventions.</p><span class="coverage-foot">2 stages</span></button>
+      <button class="coverage-card" data-open-stage="audit"><span class="coverage-index">24</span><h3>Governance</h3><p>Versioned case history, approvals and a downloadable dossier.</p><span class="coverage-foot">1 stage</span></button>
+    </div>
+  </section>
+  <section class="architecture" id="method">
+    <div class="arch-intro"><div><h2>Dependency-aware orchestration.</h2><p>Local deterministic roles operate on the same case. Edit an assumption or source and dependent artifacts are invalidated, while prior versions remain available for audit.</p></div><div class="arch-diagram"><div class="arch-node"><span>Input</span><strong>Invention case</strong><small>Disclosure and evidence</small></div><span class="arch-connection"></span><div class="arch-node central"><span>Orchestrator</span><strong>Shared case state</strong><small>Dependencies · revision history</small></div><span class="arch-connection"></span><div class="arch-branches"><div>Evidence &amp; claims</div><div>Review checkpoints</div><div>Lifecycle artifacts</div></div></div></div>
+    <div class="boundary-grid"><div><h3>What works now</h3><p>Local evidence matching, editable artifacts, branching outcomes, scenario calculations, dependency invalidation and export.</p></div><div><h3>Prototype boundaries</h3><p>Not live LLM inference or comprehensive patent search. Legal findings, actual filing, examination, grant and fees are not performed. Use only public or fictional information.</p></div></div>
+    <details class="sources"><summary>Patent process references</summary><div class="method-links"><a href="https://www.uspto.gov/patents/basics/patent-process-overview" target="_blank" rel="noreferrer">USPTO — Patent process overview</a><a href="https://www.uspto.gov/patents/basics/apply" target="_blank" rel="noreferrer">USPTO — Application process</a><a href="https://www.wipo.int/en/web/pct-system/faqs/faqs" target="_blank" rel="noreferrer">WIPO — PCT procedure</a><a href="https://www.uspto.gov/learning-and-resources/fees-and-payment/fees-payments-faqs" target="_blank" rel="noreferrer">USPTO — Fees and maintenance</a></div></details>
+  </section>
+</div>
+<section id="workspace" class="workspace" aria-label="Interactive lifecycle workspace" hidden>
+  <div class="workspace-top"><div class="workspace-title"><div><h2>Patent lifecycle</h2><p>Fictional case · Local execution</p></div><div class="actions"><button id="guide" class="button primary">Run sample lifecycle</button><button id="reset" class="button secondary">Reset case</button></div></div></div>
+  <div class="case-strip"><div class="case-identity"><div class="case-symbol" aria-hidden="true">L</div><div><small>Active case</small><strong id="case-title">Adaptive robotic gripper</strong><span id="case-id"></span></div></div><div class="case-progress"><small>Lifecycle progress</small><strong id="completion"></strong><div class="progress" role="progressbar" aria-label="Lifecycle progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progress-fill"></div></div></div><div class="case-revision"><small>Revision</small><strong id="revision"></strong><span id="local-status"></span></div><div class="export-actions"><button id="export-json" class="button secondary">Export JSON</button><button id="export-md" class="button secondary">Export dossier</button></div></div>
+  <div class="demo-toolbar"><div><strong>Demo route</strong><span>Highlights across the full lifecycle</span></div><nav id="quick-stages" aria-label="Demo highlights"><button data-quick="overlap">Evidence</button><button data-quick="claims">Claims</button><button data-quick="office">Office action</button><button data-quick="valuation">Valuation</button><button data-quick="audit">Audit</button></nav></div>
+  <div class="workbench">
+    <aside class="sidebar"><div class="sidebar-top"><div><strong>Lifecycle stages</strong><small id="sidebar-count">24 connected stages</small></div><button id="toggle-stages" aria-expanded="false" class="button secondary" type="button">Browse stages</button></div><div class="stage-select"><label for="mobile-stage">Go to stage</label><select id="mobile-stage"></select></div><nav id="stages" aria-label="Lifecycle stages"></nav></aside>
+    <article class="stage-panel"><div class="stage-header"><div><div id="stage-crumb" class="kicker"></div><h3 id="stage-title"></h3><p id="stage-goal"></p></div><span id="stage-mode" class="pill"></span></div><div id="dependency" class="dependency"></div><div id="form-area"></div><div id="gate-area"></div><div class="stage-actions"><button class="button primary" id="run">Run stage</button><button class="button secondary" id="next">Next stage</button><span class="status" id="status"></span></div><div id="error" role="alert" class="error"></div><section id="result" class="result" aria-live="polite"></section></article>
+    <aside class="rail"><div class="rail-card"><small class="kicker">CASE STATE</small><h3 id="rail-case">Case overview</h3><div id="case-summary"></div></div><div class="rail-card"><small class="kicker">WORKFLOW ROLE</small><h3 id="agent"></h3><p id="agent-desc"></p><div class="mini-graph"><span>Prior artifact</span><span id="current-artifact"></span><span>Dependent stages</span></div></div><div class="rail-card"><small class="kicker">RECENT ACTIVITY</small><div id="audit-log"></div><button class="button secondary wide" id="show-history">View full audit</button></div></aside>
+  </div>
+  <p class="workspace-note">Prototype only: deterministic local roles and curated public patent records; filing, examination, grant, protection and financial outcomes are illustrative. No official action. Never enter confidential material.</p>
+</section>
+</main>
+<footer class="site-footer"><div><a class="brand footer-brand" href="#top"><span>LIGHT</span></a><span>Independent technical prototype · Aura Yavary</span></div><div><a href="mailto:auraarefehy@gmail.com">Contact</a><a href="https://github.com/SJ9VRF/Light" target="_blank" rel="noreferrer">GitHub</a></div><p>Not affiliated with or endorsed by OpenAI, USPTO, WIPO or the founder’s employers.</p></footer>
 <dialog id="history-dialog"><div class="dialog-head"><h2>Case audit trail</h2><button class="button secondary" id="close-history">Close</button></div><div id="history-content"></div></dialog>
 <script src="evidence.js"></script><script src="engine.js"></script><script src="app.js"></script></body></html>
